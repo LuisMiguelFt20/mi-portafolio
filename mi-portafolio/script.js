@@ -1,29 +1,30 @@
-js
-
 /* ==================================
    DATOS DE LOS PROYECTOS
 ================================== */
 
 const proyectos = [
     {
-        titulo: "Sistema de Clínica Dental",
-        tecnologia: "Base de Datos y Diseño de Sistemas",
+        titulo: "Plataforma Web para Clínica Dental",
+        tecnologia: "Desarrollo Web",
         descripcion:
-            "Proyecto orientado a gestionar pacientes, citas y pagos de una clínica dental."
+            "Plataforma web para una clínica dental que permite reservar y gestionar citas de manera sencilla.",
+        imagen: "assets/clinica-dental.png"
     },
 
     {
-        titulo: "Directorio de Estudiantes",
-        tecnologia: "Flutter y API REST",
+        titulo: "Recordatorio de Medicamentos",
+        tecnologia: "Aplicación Móvil",
         descripcion:
-            "Aplicación para consultar y registrar información de estudiantes."
+            "Aplicación orientada a personas mayores que permite configurar alarmas para recordar el horario de sus medicamentos.",
+        imagen: "assets/recordatorio-medicina.png"
     },
 
     {
-        titulo: "Portafolio Personal",
-        tecnologia: "HTML, CSS y JavaScript",
+        titulo: "Tienda Virtual de Productos Artesanales",
+        tecnologia: "Desarrollo Web",
         descripcion:
-            "Sitio web responsive desarrollado utilizando tecnologías web nativas."
+            "Tienda virtual donde los usuarios pueden visualizar productos artesanales, consultar sus características y realizar compras.",
+        imagen: "assets/tienda-artesanal.png"
     }
 ];
 
@@ -39,12 +40,23 @@ function renderizarProyectos() {
 
     proyectos.forEach(function (proyecto) {
 
+        // Crear tarjeta del proyecto
         const tarjeta =
             document.createElement("article");
 
         tarjeta.classList.add("card-proyecto");
 
 
+        // Crear imagen
+        const imagen =
+            document.createElement("img");
+
+        imagen.src = proyecto.imagen;
+        imagen.alt = proyecto.titulo;
+        imagen.classList.add("imagen-proyecto");
+
+
+        // Crear título
         const titulo =
             document.createElement("h3");
 
@@ -52,6 +64,7 @@ function renderizarProyectos() {
             proyecto.titulo;
 
 
+        // Crear tecnología
         const tecnologia =
             document.createElement("span");
 
@@ -61,6 +74,7 @@ function renderizarProyectos() {
             proyecto.tecnologia;
 
 
+        // Crear descripción
         const descripcion =
             document.createElement("p");
 
@@ -68,13 +82,14 @@ function renderizarProyectos() {
             proyecto.descripcion;
 
 
+        // Agregar elementos a la tarjeta
+        tarjeta.appendChild(imagen);
         tarjeta.appendChild(titulo);
-
         tarjeta.appendChild(tecnologia);
-
         tarjeta.appendChild(descripcion);
 
 
+        // Agregar tarjeta al contenedor
         contenedor.appendChild(tarjeta);
 
     });
